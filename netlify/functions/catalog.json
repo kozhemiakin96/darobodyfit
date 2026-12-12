@@ -2,257 +2,307 @@
   {
     "id": 1,
     "name": "Whey 80 Professional 500g",
-    "pvp": 26.95
+    "pvp": 25.45,
+    "discount": 0
   },
   {
     "id": 2,
     "name": "Whey 80 Professional 1kg",
-    "pvp": 49.95
+    "pvp": 45.95,
+    "discount": 0
   },
   {
     "id": 3,
     "name": "Whey 80 Professional 2kg",
-    "pvp": 83.95
+    "pvp": 79.95,
+    "discount": 0
   },
   {
     "id": 5,
     "name": "Iso Professional 500g",
-    "pvp": 33.95
+    "pvp": 37.95,
+    "discount": 0
   },
   {
     "id": 6,
     "name": "Iso Professional 1kg",
-    "pvp": 63.95
+    "pvp": 69.95,
+    "discount": 0
   },
   {
     "id": 7,
     "name": "Iso Professional 2kg",
-    "pvp": 109.95
+    "pvp": 117.95,
+    "discount": 0
   },
   {
     "id": 9,
     "name": "IsoZero Clear 900g",
-    "pvp": 54.95
+    "pvp": 58.95,
+    "discount": 0
   },
   {
     "id": 15,
     "name": "Slim Woman Protein 1kg",
-    "pvp": 42.95
+    "pvp": 45.95,
+    "discount": 0
   },
   {
     "id": 17,
     "name": "Vegan Protein 1000g",
-    "pvp": 31.35
+    "pvp": 31.35,
+    "discount": 0
   },
   {
     "id": 21,
     "name": "Lean Mass Professional 3kg",
-    "pvp": 50.95
+    "pvp": 55.95,
+    "discount": 0
   },
   {
     "id": 22,
     "name": "Protein Mass Professional 4kg",
-    "pvp": 55.95
+    "pvp": 59.95,
+    "discount": 0
   },
   {
     "id": 27,
     "name": "Amino 10 EAA 500g",
-    "pvp": 19.95
+    "pvp": 19.95,
+    "discount": 0
   },
   {
     "id": 28,
     "name": "Gluta + BCAA 8:1:1 500g",
-    "pvp": 29.95
+    "pvp": 29.95,
+    "discount": 0
   },
   {
     "id": 30,
     "name": "Pure Glutamine 500g con sabor",
-    "pvp": 32.25
+    "pvp": 32.25,
+    "discount": 0
   },
   {
     "id": 32,
     "name": "BCAAs Vegan 2:1:1 500g",
-    "pvp": 29.45
+    "pvp": 29.45,
+    "discount": 0
   },
   {
     "id": 36,
     "name": "Arginine 3000 90 cáps.",
-    "pvp": 19.35
+    "pvp": 19.35,
+    "discount": 0
   },
   {
     "id": 37,
     "name": "Betalanina Professional 300g",
-    "pvp": 22.45
+    "pvp": 22.45,
+    "discount": 0
   },
   {
     "id": 38,
     "name": "HMB 1000mg 90 Tablets",
-    "pvp": 21.95
+    "pvp": 21.95,
+    "discount": 0
   },
   {
     "id": 44,
     "name": "Creatine Micronized 650g",
-    "pvp": 24.95
+    "pvp": 24.95,
+    "discount": 0
   },
   {
     "id": 47,
     "name": "CreAluxe Creapure 500g",
-    "pvp": 40.95
+    "pvp": 40.95,
+    "discount": 0
   },
   {
     "id": 50,
     "name": "Collagen Peptides + Creatine 300g",
-    "pvp": 34.95
+    "pvp": 34.95,
+    "discount": 0
   },
   {
     "id": 53,
     "name": "Pre-Work 360g",
-    "pvp": 31.95
+    "pvp": 31.95,
+    "discount": 0
   },
   {
     "id": 55,
     "name": "Russian Roulette Shots x20",
-    "pvp": 39.95
+    "pvp": 39.95,
+    "discount": 0
   },
   {
     "id": 57,
     "name": "Mega Cuts 120 cáps.",
-    "pvp": 33.5
+    "pvp": 33.5,
+    "discount": 0
   },
   {
     "id": 58,
     "name": "Termo R8 120 cáps.",
-    "pvp": 30.45
+    "pvp": 30.45,
+    "discount": 0
   },
   {
     "id": 62,
     "name": "CLA 1000mg 100 softgels",
-    "pvp": 18.15
+    "pvp": 18.15,
+    "discount": 0
   },
   {
     "id": 67,
     "name": "Carb Block 60 cáps.",
-    "pvp": 17.25
+    "pvp": 17.25,
+    "discount": 0
   },
   {
     "id": 69,
     "name": "Bikini Pro 60 cáps.",
-    "pvp": 24.8
+    "pvp": 24.8,
+    "discount": 0
   },
   {
     "id": 70,
     "name": "TestoMaxxx 120 cáps.",
-    "pvp": 33.55
+    "pvp": 33.55,
+    "discount": 0
   },
   {
     "id": 71,
     "name": "ZMA B6 60 cáps.",
-    "pvp": 14.2
+    "pvp": 14.2,
+    "discount": 0
   },
   {
     "id": 77,
     "name": "GH Night Recovery 150 cáps.",
-    "pvp": 30.95
+    "pvp": 30.95,
+    "discount": 0
   },
   {
     "id": 78,
     "name": "Multi AZ Sport 90 Tablets",
-    "pvp": 16.95
+    "pvp": 16.95,
+    "discount": 0
   },
   {
     "id": 80,
     "name": "Super Omega 3 120 softgels",
-    "pvp": 30.95
+    "pvp": 33.95,
+    "discount": 0
   },
   {
     "id": 83,
     "name": "Vitamin D3+K2 4000UI 90 Tab.",
-    "pvp": 12.95
+    "pvp": 12.95,
+    "discount": 0
   },
   {
     "id": 84,
     "name": "Vita C 1000mg 90 cáps.",
-    "pvp": 14.45
+    "pvp": 14.45,
+    "discount": 0
   },
   {
     "id": 86,
     "name": "Vitamin B Professional 60 comp.",
-    "pvp": 10.65
+    "pvp": 10.65,
+    "discount": 0
   },
   {
     "id": 87,
     "name": "Mag-3 Triple Magnesio 250g",
-    "pvp": 19.95
+    "pvp": 19.95,
+    "discount": 0
   },
   {
     "id": 88,
     "name": "Magnesium Bisglycinate Albion 60",
-    "pvp": 18.95
+    "pvp": 18.95,
+    "discount": 0
   },
   {
     "id": 92,
     "name": "KSM-66 Ashwagandha 90 cáps.",
-    "pvp": 25.95
+    "pvp": 25.95,
+    "discount": 0
   },
   {
     "id": 93,
     "name": "NAD+ 500mg 60 cáps.",
-    "pvp": 29.95
+    "pvp": 29.95,
+    "discount": 0
   },
   {
     "id": 96,
     "name": "Melatonin ER 90 comp.",
-    "pvp": 19.95
+    "pvp": 19.95,
+    "discount": 0
   },
   {
     "id": 99,
     "name": "Beauty Collagen 300g",
-    "pvp": 33.9
+    "pvp": 33.9,
+    "discount": 0
   },
   {
     "id": 100,
     "name": "Collagen Peptides Fortigel 320g",
-    "pvp": 29.95
+    "pvp": 29.95,
+    "discount": 0
   },
   {
     "id": 105,
     "name": "Vitamin D3+K2 Liposomal 60",
-    "pvp": 29.95
+    "pvp": 29.95,
+    "discount": 0
   },
   {
     "id": 107,
     "name": "Peanut Cream 350g",
-    "pvp": 7.95
+    "pvp": 7.95,
+    "discount": 0
   },
   {
     "id": 109,
     "name": "Hazelnut Cream 350g",
-    "pvp": 11.95
+    "pvp": 11.95,
+    "discount": 0
   },
   {
     "id": 110,
     "name": "Protein Cream 250ml",
-    "pvp": 9.95
+    "pvp": 12.95,
+    "discount": 0
   },
   {
     "id": 112,
     "name": "Copos de Avena 1kg",
-    "pvp": 6.85
+    "pvp": 6.85,
+    "discount": 0
   },
   {
     "id": 118,
     "name": "Aloe Vera Juice 1L",
-    "pvp": 20.95
+    "pvp": 20.95,
+    "discount": 0
   },
   {
     "id": 119,
     "name": "Protein Muffin 15 ud.",
-    "pvp": 23.85
+    "pvp": 25.95,
+    "discount": 0
   },
   {
     "id": 9001,
     "name": "Pack Fuerza & Vitalidad",
-    "pvp": 117.85,
+    "pvp": 123.85,
     "discount": 0.15
   },
   {
@@ -265,6 +315,24 @@
     "id": 9003,
     "name": "Pack Beauty & Balance",
     "pvp": 78.8,
+    "discount": 0.15
+  },
+  {
+    "id": 9004,
+    "name": "Pack Definición",
+    "pvp": 65.55,
+    "discount": 0.15
+  },
+  {
+    "id": 9005,
+    "name": "Pack Descanso & Recuperación",
+    "pvp": 64.1,
+    "discount": 0.15
+  },
+  {
+    "id": 9006,
+    "name": "Pack Rendimiento",
+    "pvp": 73.85,
     "discount": 0.15
   }
 ]

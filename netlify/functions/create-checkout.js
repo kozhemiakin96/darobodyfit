@@ -1,7 +1,7 @@
 // netlify/functions/create-checkout.js
 //
 // Esta función recibe el carrito del cliente (productos + sabores + cantidades),
-// calcula el total REAL en el servidor (con el 10% de descuento ya aplicado)
+// calcula el total REAL en el servidor (con el descuento de los packs ya aplicado)
 // y crea una sesión de pago en Stripe Checkout.
 //
 // IMPORTANTE: el total se recalcula aquí, en el servidor, usando los precios
@@ -15,7 +15,7 @@ const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
 // producto en la tienda, actualiza también aquí el id y el pvp.
 const PRODUCTS = require('./catalog.json');
 
-const DEFAULT_DISCOUNT = 0.10; // 10% de descuento estándar para clientes del gimnasio
+const DEFAULT_DISCOUNT = 0; // Sin descuento en productos sueltos; solo los packs llevan descuento (15%)
 // Los packs llevan su propio campo "discount" (0.15) en catalog.json, que tiene prioridad.
 
 exports.handler = async (event) => {
@@ -50,7 +50,7 @@ exports.handler = async (event) => {
       const rate = (product.discount != null) ? product.discount : DEFAULT_DISCOUNT;
       const discountedPrice = +(product.pvp * (1 - rate)).toFixed(2);
       const unitAmountCents = Math.round(discountedPrice * 100);
-      const discountLabel = `${Math.round(rate * 100)}% descuento aplicado`;
+      const discountLabel = rate > 0 ? `${Math.round(rate * 100)}% descuento aplicado` : 'Precio de tienda';
 
       return {
         price_data: {
