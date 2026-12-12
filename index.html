@@ -5,119 +5,140 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <title>D'ARO BODY FIT | Suplementos iO Genix</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#0f0f0f;color:#fff;min-height:100vh}
-.app{max-width:480px;margin:0 auto;min-height:100vh;background:#111;padding-bottom:80px}
-.header{background:#111;border-bottom:1px solid #1e1e1e;padding:14px 18px;position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between}
-.logo-name{font-size:16px;font-weight:700;color:#c9a84c;letter-spacing:1px}
-.logo-sub{font-size:10px;color:#666;margin-top:1px}
-.cart-btn{background:none;border:1.5px solid #c9a84c;border-radius:8px;padding:7px 13px;color:#c9a84c;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:7px}
-.badge{background:#c9a84c;color:#111;border-radius:50%;width:19px;height:19px;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
-.banner{background:linear-gradient(135deg,#c9a84c,#e8c86a);color:#111;text-align:center;padding:10px 16px;font-size:13px;font-weight:600}
-.banner span{font-size:11px;font-weight:400;opacity:0.8;display:block;margin-top:2px}
-.search-wrap{padding:12px 14px;background:#111;border-bottom:1px solid #1a1a1a}
+:root{--ink:#0a0a0a;--ink2:#555;--mute:#8a8a8a;--line:#ececec;--soft:#f6f6f6;--bg:#fff}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
+.app{max-width:480px;margin:0 auto;min-height:100vh;background:var(--bg);padding-bottom:80px}
+.header{background:rgba(255,255,255,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:14px 18px;position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between}
+.logo-name{font-size:17px;font-weight:800;color:var(--ink);letter-spacing:2px}
+.logo-sub{font-size:10px;color:var(--mute);margin-top:2px;letter-spacing:.4px}
+.cart-btn{background:var(--ink);border:none;border-radius:999px;padding:9px 15px;color:#fff;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:8px}
+.badge{background:#fff;color:var(--ink);border-radius:50%;min-width:20px;height:20px;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 4px}
+
+/* HERO / BANNER */
+.hero{position:relative;margin:14px 14px 4px}
+.hero-track{border:1px solid #e6e6e6;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:20px;-webkit-overflow-scrolling:touch}
+.hero-track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;display:grid;grid-template-columns:1.05fr 1fr;height:200px;background:var(--ink);color:#fff;cursor:pointer;overflow:hidden}
+.slide-txt{padding:20px 6px 18px 20px;display:flex;flex-direction:column;justify-content:center;gap:7px;min-width:0}
+.eyebrow{font-size:10px;letter-spacing:2px;color:#9a9a9a;font-weight:700;text-transform:uppercase}
+.slide h2{font-size:25px;line-height:1.05;font-weight:800;letter-spacing:-.4px}
+.slide p{font-size:12px;line-height:1.4;color:#bdbdbd}
+.slide-cta{margin-top:5px;align-self:flex-start;background:#fff;color:var(--ink);border:none;border-radius:999px;padding:8px 14px;font-size:11px;font-weight:800;letter-spacing:.3px;cursor:pointer}
+.slide-img{background:#fff;position:relative}
+.slide-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:10px}
+.dot{width:6px;height:6px;border-radius:999px;background:#d4d4d4;transition:all .25s}
+.dot.on{width:20px;background:var(--ink)}
+
+.search-wrap{padding:12px 14px 6px;background:var(--bg)}
 .search-inner{position:relative}
-.search-wrap input{width:100%;padding:10px 14px 10px 38px;border:1px solid #2a2a2a;border-radius:10px;font-size:14px;background:#1a1a1a;color:#fff;outline:none}
-.search-wrap input::placeholder{color:#555}
-.search-wrap input:focus{border-color:#c9a84c55}
-.si{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#555;pointer-events:none}
-.cats-wrap{overflow-x:auto;padding:12px 14px;display:flex;gap:8px;background:#111;border-bottom:1px solid #1a1a1a;scrollbar-width:none}
+.search-wrap input{width:100%;padding:12px 14px 12px 40px;border:1px solid var(--line);border-radius:12px;font-size:14px;background:var(--soft);color:var(--ink);outline:none}
+.search-wrap input::placeholder{color:#a3a3a3}
+.search-wrap input:focus{border-color:var(--ink);background:#fff}
+.si{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#a3a3a3;pointer-events:none}
+.cats-wrap{overflow-x:auto;padding:8px 14px 12px;display:flex;gap:8px;background:var(--bg);scrollbar-width:none}
 .cats-wrap::-webkit-scrollbar{display:none}
-.cat{padding:6px 14px;border-radius:20px;border:1px solid #2a2a2a;background:none;font-size:12px;color:#888;cursor:pointer;white-space:nowrap;transition:all 0.2s}
-.cat.on{background:#c9a84c;border-color:#c9a84c;color:#111;font-weight:600}
-.grid{padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card{background:#1a1a1a;border:1px solid #222;border-radius:12px;overflow:hidden;position:relative}
-.card-emoji{font-size:38px;display:flex;align-items:center;justify-content:center;height:90px;background:#222}
-.card-img{height:110px;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.card-img img{width:100%;height:100%;object-fit:contain;padding:6px}
-.card-img.cover{background:#111}
+.cat{padding:8px 16px;border-radius:999px;border:1px solid #dcdcdc;background:#fff;font-size:12px;color:var(--ink2);cursor:pointer;white-space:nowrap;transition:all .2s;font-weight:500}
+.cat.on{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:700}
+
+.grid{padding:6px 14px 14px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;position:relative;display:flex;flex-direction:column;transition:box-shadow .2s}
+.card:active{box-shadow:0 6px 22px rgba(0,0,0,.08)}
+.card-emoji{font-size:54px;display:flex;align-items:center;justify-content:center;aspect-ratio:1/1.08;background:var(--soft)}
+.card-img{aspect-ratio:1/1.08;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;border-bottom:1px solid #f3f3f3}
+.card-img img{width:100%;height:100%;object-fit:contain;padding:10px}
+.card-img.cover{background:#fff}
 .card-img.cover img{object-fit:cover;padding:0}
-.pack-ribbon{position:absolute;top:8px;right:8px;background:linear-gradient(135deg,#c9a84c,#e8c86a);color:#111;font-size:10px;font-weight:800;padding:4px 9px;border-radius:6px;letter-spacing:0.3px;z-index:2;box-shadow:0 0 0 2px #0f0f0f,0 0 14px 2px #c9a84c99;animation:pulseGlow 1.8s ease-in-out infinite}
-@keyframes pulseGlow{0%,100%{box-shadow:0 0 0 2px #0f0f0f,0 0 10px 1px #c9a84c88}50%{box-shadow:0 0 0 2px #0f0f0f,0 0 18px 4px #e8c86acc}}
-.card-body{padding:10px 11px 13px}
-.card-cat{font-size:10px;color:#c9a84c;font-weight:600;letter-spacing:0.5px;text-transform:uppercase;margin-bottom:3px}
-.card-name{font-size:13px;font-weight:600;color:#fff;line-height:1.3;margin-bottom:3px}
-.card-desc{font-size:11px;color:#888;line-height:1.35;margin-bottom:5px;min-height:26px}
-.flavor-hint{font-size:10px;color:#888;margin-bottom:6px}
-.price-row{display:flex;align-items:center;gap:5px;margin-bottom:8px;flex-wrap:wrap}
-.price-old{font-size:11px;color:#555;text-decoration:line-through}
-.price-new{font-size:15px;font-weight:700;color:#c9a84c}
-.price-save{font-size:10px;color:#4ade80;font-weight:600;background:#4ade8015;padding:2px 5px;border-radius:4px}
-.price-consult{font-size:12px;color:#c9a84c;font-weight:600;margin-bottom:8px}
-.add-btn{width:100%;padding:8px 4px;background:#c9a84c;color:#111;border:none;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer}
-.add-btn.added{background:#1a4a2a;color:#4ade80;border:1px solid #2a6a3a}
-.add-btn.wa{background:#25D366;color:#fff}
-.empty-state{text-align:center;padding:50px 20px;color:#555;font-size:14px;grid-column:1/-1}
+.pack-ribbon{position:absolute;top:10px;left:10px;background:var(--ink);color:#fff;font-size:10px;font-weight:800;padding:5px 10px;border-radius:999px;letter-spacing:.6px;z-index:2}
+.card-body{padding:12px 12px 14px;display:flex;flex-direction:column;flex:1}
+.card-cat{font-size:9.5px;color:var(--mute);font-weight:700;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:4px}
+.card-name{font-size:14px;font-weight:700;color:var(--ink);line-height:1.25;margin-bottom:4px}
+.card-desc{font-size:11.5px;color:var(--ink2);line-height:1.4;margin-bottom:6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.flavor-hint{font-size:10.5px;color:var(--mute);margin-bottom:8px}
+.price-row{display:flex;align-items:baseline;gap:7px;margin-top:auto;margin-bottom:6px;flex-wrap:wrap}
+.price-old{font-size:12px;color:#a3a3a3;text-decoration:line-through}
+.price-main{font-size:19px;font-weight:800;color:var(--ink);letter-spacing:-.3px}
+.save-chip{display:inline-block;align-self:flex-start;font-size:10px;font-weight:800;color:#fff;background:var(--ink);padding:3px 8px;border-radius:999px;margin-bottom:9px;letter-spacing:.3px}
+.price-consult{font-size:12px;color:var(--ink);font-weight:700;margin-top:auto;margin-bottom:9px}
+.add-btn{width:100%;padding:11px 6px;background:var(--ink);color:#fff;border:1.5px solid var(--ink);border-radius:12px;font-size:11.5px;font-weight:700;cursor:pointer;letter-spacing:.2px}
+.add-btn.added{background:#fff;color:var(--ink)}
+.add-btn.wa{background:#fff;color:var(--ink)}
+.empty-state{text-align:center;padding:50px 20px;color:var(--mute);font-size:14px;grid-column:1/-1}
+.foot-note{text-align:center;font-size:11px;color:var(--mute);padding:6px 20px 18px;line-height:1.5}
 
 /* MODAL */
-.mbg{position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:500;display:none;align-items:flex-end;justify-content:center}
+.mbg{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:500;display:none;align-items:flex-end;justify-content:center}
 .mbg.on{display:flex}
-.modal{background:#181818;border-radius:20px 20px 0 0;width:100%;max-width:480px;padding:20px 18px 30px;max-height:85vh;display:flex;flex-direction:column}
+.modal{background:#fff;border-radius:24px 24px 0 0;width:100%;max-width:480px;padding:20px 18px 30px;max-height:88vh;display:flex;flex-direction:column}
+.mimg{height:170px;border-radius:14px;background:#fff;border:1px solid var(--line);margin-bottom:14px;display:none;overflow:hidden}
+.mimg img{width:100%;height:100%;object-fit:contain;padding:8px}
+.mimg.cover img{object-fit:contain;padding:4px}
 .mheader{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px}
-.mtitle{font-size:15px;font-weight:700;color:#fff;flex:1;padding-right:12px;line-height:1.3}
-.mclose{background:none;border:none;color:#666;font-size:22px;cursor:pointer;line-height:1}
-.mclose:hover{color:#fff}
-.mprice{font-size:20px;font-weight:700;color:#c9a84c;margin-bottom:14px}
-.mprice small{font-size:13px;color:#555;text-decoration:line-through;margin-left:8px;font-weight:400}
-.mshortdesc{font-size:12px;color:#aaa;line-height:1.55;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid #2a2a2a}
-.mlabel{font-size:12px;color:#888;text-transform:uppercase;letter-spacing:0.5px;font-weight:600;margin-bottom:10px}
+.mtitle{font-size:17px;font-weight:800;color:var(--ink);flex:1;padding-right:12px;line-height:1.25}
+.mclose{background:var(--soft);border:none;color:var(--ink);font-size:16px;cursor:pointer;line-height:1;width:32px;height:32px;border-radius:50%}
+.mprice{font-size:22px;font-weight:800;color:var(--ink);margin-bottom:12px}
+.mprice small{font-size:13px;color:#a3a3a3;text-decoration:line-through;margin-left:8px;font-weight:500}
+.mshortdesc{font-size:12.5px;color:var(--ink2);line-height:1.55;margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.mlabel{font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:1.2px;font-weight:700;margin-bottom:10px}
 .flist{overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:8px}
 .flist::-webkit-scrollbar{width:3px}
-.flist::-webkit-scrollbar-thumb{background:#c9a84c44;border-radius:3px}
-.fopt{display:flex;align-items:center;gap:12px;padding:11px 14px;border:1px solid #2a2a2a;border-radius:10px;cursor:pointer;background:#1a1a1a;transition:all 0.15s}
-.fopt:hover{border-color:#c9a84c44;background:#222}
-.fopt.sel{border-color:#c9a84c;background:#c9a84c15}
-.fdot{width:16px;height:16px;border-radius:50%;border:2px solid #444;flex-shrink:0;display:flex;align-items:center;justify-content:center}
-.fopt.sel .fdot{border-color:#c9a84c;background:#c9a84c}
-.fdot-in{width:6px;height:6px;border-radius:50%;background:#111;display:none}
+.flist::-webkit-scrollbar-thumb{background:#ccc;border-radius:3px}
+.fopt{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;cursor:pointer;background:#fff;transition:all .15s}
+.fopt:hover{border-color:#bbb}
+.fopt.sel{border-color:var(--ink);background:var(--soft)}
+.fdot{width:18px;height:18px;border-radius:50%;border:2px solid #c4c4c4;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.fopt.sel .fdot{border-color:var(--ink);background:var(--ink)}
+.fdot-in{width:6px;height:6px;border-radius:50%;background:#fff;display:none}
 .fopt.sel .fdot-in{display:block}
-.fname{font-size:13px;color:#ddd;font-weight:500}
-.mconfirm{width:100%;padding:14px;background:#c9a84c;color:#111;border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;margin-top:14px;flex-shrink:0}
-.mconfirm:disabled{background:#333;color:#666;cursor:not-allowed}
+.fname{font-size:13.5px;color:var(--ink);font-weight:500}
+.mconfirm{width:100%;padding:15px;background:var(--ink);color:#fff;border:none;border-radius:14px;font-size:15px;font-weight:700;cursor:pointer;margin-top:14px;flex-shrink:0}
+.mconfirm:disabled{background:#e6e6e6;color:#9a9a9a;cursor:not-allowed}
 
 /* CARRITO */
-.overlay{position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:200;display:none}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;display:none}
 .overlay.on{display:block}
-.cart-panel{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;z-index:300;background:#151515;border-top:1px solid #2a2a2a;border-radius:20px 20px 0 0;padding:20px 18px 30px;display:none;max-height:90vh;overflow-y:auto}
+.cart-panel{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;z-index:300;background:#fff;border-radius:24px 24px 0 0;padding:20px 18px 30px;display:none;max-height:92vh;overflow-y:auto;box-shadow:0 -10px 40px rgba(0,0,0,.18)}
 .cart-panel.on{display:block}
 .cheader{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
-.ctitle{font-size:16px;font-weight:700}
-.xbtn{background:none;border:none;color:#666;font-size:22px;cursor:pointer;line-height:1}
-.xbtn:hover{color:#fff}
+.ctitle{font-size:18px;font-weight:800}
+.xbtn{background:var(--soft);border:none;color:var(--ink);font-size:16px;cursor:pointer;line-height:1;width:32px;height:32px;border-radius:50%}
 .clist{margin-bottom:14px}
-.ci{display:flex;justify-content:space-between;align-items:flex-start;padding:10px 0;border-bottom:1px solid #1e1e1e;gap:8px}
+.ci{display:flex;justify-content:space-between;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line);gap:8px}
 .ci-info{flex:1}
-.ci-name{font-size:13px;font-weight:500;color:#fff}
-.ci-fl{font-size:11px;color:#c9a84c;margin-top:2px}
-.ci-qty{font-size:11px;color:#666;margin-top:4px;display:flex;align-items:center;gap:6px}
-.qsmall{background:none;border:1px solid #333;border-radius:4px;color:#888;font-size:11px;cursor:pointer;padding:1px 7px;line-height:1.4}
+.ci-name{font-size:13.5px;font-weight:600;color:var(--ink)}
+.ci-fl{font-size:11.5px;color:var(--mute);margin-top:2px}
+.ci-qty{font-size:11.5px;color:var(--ink2);margin-top:6px;display:flex;align-items:center;gap:6px}
+.qsmall{background:#fff;border:1px solid #d4d4d4;border-radius:6px;color:var(--ink);font-size:13px;cursor:pointer;padding:1px 9px;line-height:1.4}
 .ci-prices{text-align:right;flex-shrink:0}
-.ci-tot{font-size:14px;font-weight:600;color:#c9a84c}
-.ci-old{font-size:11px;color:#444;text-decoration:line-through}
-.rbtn{background:none;border:none;color:#444;cursor:pointer;font-size:16px;padding:2px 4px;flex-shrink:0}
-.rbtn:hover{color:#e55}
-.totbox{background:#1a1a1a;border-radius:10px;padding:12px 14px;margin-bottom:14px}
+.ci-tot{font-size:14.5px;font-weight:700;color:var(--ink)}
+.ci-old{font-size:11px;color:#a3a3a3;text-decoration:line-through}
+.rbtn{background:none;border:none;color:#a3a3a3;cursor:pointer;font-size:16px;padding:2px 4px;flex-shrink:0}
+.rbtn:hover{color:var(--ink)}
+.totbox{background:var(--soft);border-radius:14px;padding:14px 16px;margin-bottom:14px}
 .trow{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px}
 .trow:last-child{margin-bottom:0}
-.tlabel{color:#888}
-.tval{color:#fff;font-weight:500}
-.tdisc{color:#4ade80;font-weight:600}
-.tfinal{display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid #2a2a2a;margin-top:6px}
-.tflabel{font-size:15px;font-weight:600}
-.tfval{font-size:20px;font-weight:700;color:#c9a84c}
-.cinput{width:100%;padding:11px 14px;border:1px solid #2a2a2a;border-radius:10px;font-size:14px;background:#1a1a1a;color:#fff;outline:none;margin-bottom:10px}
-.cinput::placeholder{color:#555}
-.cinput:focus{border-color:#c9a84c}
-.paybox{background:#1a1a1a;border:1px solid #2a2a2a;border-radius:10px;padding:13px 14px;margin-bottom:14px}
-.ptitle{font-size:12px;color:#888;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px;font-weight:600}
-.prow{display:flex;align-items:flex-start;gap:10px;margin-bottom:7px;font-size:13px}
+.tlabel{color:var(--ink2)}
+.tval{color:var(--ink);font-weight:500}
+.tdisc{color:var(--ink);font-weight:700}
+.tfinal{display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid #dedede;margin-top:8px}
+.tflabel{font-size:15px;font-weight:700}
+.tfval{font-size:22px;font-weight:800;color:var(--ink)}
+.cinput{width:100%;padding:13px 14px;border:1px solid #dcdcdc;border-radius:12px;font-size:14px;background:#fff;color:var(--ink);outline:none;margin-bottom:10px}
+.cinput::placeholder{color:#a3a3a3}
+.cinput:focus{border-color:var(--ink)}
+.paybox{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.ptitle{font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:9px;font-weight:700}
+.prow{display:flex;align-items:flex-start;gap:10px;margin-bottom:8px;font-size:13px}
 .prow:last-child{margin-bottom:0}
 .picon{font-size:18px;width:22px;text-align:center;flex-shrink:0}
-.ptxt{color:#bbb;line-height:1.4}
-.ptxt strong{color:#fff}
-.wabtn{width:100%;padding:14px;background:#25D366;color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px}
-.wabtn:hover{background:#20bd5a}
-.ecart{text-align:center;padding:30px 0;color:#555;font-size:14px}
+.ptxt{color:var(--ink2);line-height:1.4}
+.ptxt strong{color:var(--ink)}
+.notice{background:var(--soft);border-radius:12px;padding:12px 14px;margin-bottom:12px;font-size:12px;color:var(--ink2);line-height:1.5;text-align:center}
+.notice strong{color:var(--ink)}
+.wabtn{width:100%;padding:15px;background:var(--ink);color:#fff;border:none;border-radius:14px;font-size:15px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px}
+.wabtn:disabled{opacity:.6}
+.ecart{text-align:center;padding:30px 0;color:var(--mute);font-size:14px}
 </style>
 </head>
 <body>
@@ -125,13 +146,32 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
   <div class="header">
     <div>
       <div class="logo-name">D'ARO BODY FIT</div>
-      <div class="logo-sub">Tienda iO Genix · Santa Cristina d'Aro</div>
+      <div class="logo-sub">TIENDA iO GENIX · SANTA CRISTINA D'ARO</div>
     </div>
     <button class="cart-btn" onclick="toggleCart()">🛒 <span class="badge" id="badge">0</span></button>
   </div>
-  <div class="banner">
-    🎉 ¡10% de descuento para clientes del gimnasio!
-    <span>Descuento aplicado automáticamente · Los Top Packs llevan 15%</span>
+  <div class="hero">
+    <div class="hero-track" id="hero-track">
+      <div class="slide" onclick="goShop('Packs')">
+        <div class="slide-txt">
+          <div class="eyebrow">Top packs</div>
+          <h2>Hasta 15%<br>más barato</h2>
+          <p>Combina y ahorra: el mejor precio está en los packs.</p>
+          <button class="slide-cta">Ver packs →</button>
+        </div>
+        <div class="slide-img"><img src="images/p9001.jpg" alt="Pack Fuerza y Vitalidad"></div>
+      </div>
+      <div class="slide" onclick="goShop('Packs')">
+        <div class="slide-txt">
+          <div class="eyebrow">Novedad</div>
+          <h2>Nuevos<br>packs</h2>
+          <p>Definición, Descanso y Rendimiento, ya disponibles.</p>
+          <button class="slide-cta">Descúbrelos →</button>
+        </div>
+        <div class="slide-img"><img src="images/p9004.jpg" alt="Pack Definición"></div>
+      </div>
+    </div>
+    <div class="dots" id="dots"><span class="dot on"></span><span class="dot"></span></div>
   </div>
   <div class="search-wrap">
     <div class="search-inner">
@@ -141,18 +181,20 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
   </div>
   <div class="cats-wrap" id="cats"></div>
   <div class="grid" id="grid"></div>
+  <div class="foot-note">Precios con IVA incluido · Packs con 15% de descuento aplicado automáticamente</div>
 </div>
 
 <!-- MODAL SABORES -->
 <div class="mbg" id="mbg" onclick="closeFM(event)">
   <div class="modal">
+    <div class="mimg" id="mimg"></div>
     <div class="mheader">
       <div class="mtitle" id="mtitle"></div>
       <button class="mclose" onclick="closeF()">✕</button>
     </div>
     <div class="mprice" id="mprice"></div>
     <div class="mshortdesc" id="mshortdesc"></div>
-    <div class="mlabel" id="mlabel">🎨 Elige tu sabor</div>
+    <div class="mlabel" id="mlabel">Elige tu sabor</div>
     <div class="flist" id="flist"></div>
     <button class="mconfirm" id="mconfirm" onclick="confirmF()" disabled>Elige un sabor para continuar</button>
   </div>
@@ -173,35 +215,38 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
     <div class="prow"><span class="picon">🔒</span><span class="ptxt">Pago procesado de forma segura por <strong>Stripe</strong>. Aceptamos tarjeta, Apple Pay y Google Pay.</span></div>
     <div class="prow"><span class="picon">📱</span><span class="ptxt">Al confirmar, se abrirá WhatsApp con el resumen de tu pedido — solo tienes que pulsar enviar.</span></div>
   </div>
-  <div style="background:#1a1a1a;border:1px solid #2a2a2a;border-radius:10px;padding:12px 14px;margin-bottom:12px;font-size:12px;color:#bbb;line-height:1.5;text-align:center">
-    📲 Al pulsar: se abrirá <strong style="color:#25D366">WhatsApp</strong> con tu pedido. Envíalo y vuelve aquí — te llevaremos al pago automáticamente.
+  <div class="notice">
+    📲 Al pulsar: se abrirá <strong>WhatsApp</strong> con tu pedido. Envíalo y vuelve aquí — te llevaremos al pago automáticamente.
   </div>
   <button class="wabtn" id="pay-btn" onclick="payAndNotify()">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M20 4H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/></svg>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/></svg>
     Confirmar pedido y pagar
   </button>
-  <div id="pay-error" style="display:none;color:#ff6b6b;font-size:12px;text-align:center;margin-top:10px"></div>
+  <div id="pay-error" style="display:none;color:#c0392b;font-size:12px;text-align:center;margin-top:10px"></div>
 </div>
 
 <script>
 const PRODUCTS = [
-  {id:9001,cat:"Packs",name:"Pack Fuerza & Vitalidad",shortDesc:"Iso Professional 1kg + CreAluxe Creapure 500g + Vitamin D3+K2 4000UI 90 Tab. Todo lo esencial para rendir y recuperar.",img:"images/p9001.jpg",icon:"💪",pvp:117.85,packDiscount:0.15,isPack:true,flavorLabel:"Elige el sabor de la proteína (Iso Professional)",flavors:["Chocolate intenso", "Black cookies", "Custard", "Rocher", "Fresa-nata", "Choco White Rings", "Chocolate Amazónico", "Crema Rica Cookies", "Petit Yogurt Strawberry & Banana", "Vanilla Milkshake", "Chokokrac KitKat", "Pink Bun", "Happy Cream", "Salted Caramel", "Pistachio Ice Cream", "Stracciatella", "Peanut Cookies", "Black cookies & white choco", "Choco Milk Bar", "Cookies & Cream", "Lemon Sorbet", "Chocolate Dubai"]},
+  {id:9001,cat:"Packs",name:"Pack Fuerza & Vitalidad",shortDesc:"Iso Professional 1kg + CreAluxe Creapure 500g + Vitamin D3+K2 4000UI 90 Tab. Todo lo esencial para rendir y recuperar.",img:"images/p9001.jpg",icon:"💪",pvp:123.85,packDiscount:0.15,isPack:true,flavorLabel:"Elige el sabor de la proteína (Iso Professional)",flavors:["Chocolate intenso", "Black cookies", "Custard", "Rocher", "Fresa-nata", "Choco White Rings", "Chocolate Amazónico", "Crema Rica Cookies", "Petit Yogurt Strawberry & Banana", "Vanilla Milkshake", "Chokokrac KitKat", "Pink Bun", "Happy Cream", "Salted Caramel", "Pistachio Ice Cream", "Stracciatella", "Peanut Cookies", "Black cookies & white choco", "Choco Milk Bar", "Cookies & Cream", "Lemon Sorbet", "Chocolate Dubai"]},
   {id:9002,cat:"Packs",name:"Pack Base Diaria",shortDesc:"CreAluxe Creapure 500g + Mag-3 Triple Magnesio 250g + Multi AZ Sport 90 Tab. El combo básico para cualquier objetivo.",img:"images/p9002.jpg",icon:"⚡",pvp:77.85,packDiscount:0.15,isPack:true,flavorLabel:"Elige el sabor de la creatina (CreAluxe Creapure)",flavors:["Neutro", "Watermelon Mojito", "Raspberry", "Tutti Frutti"]},
   {id:9003,cat:"Packs",name:"Pack Beauty & Balance",shortDesc:"Beauty Collagen 300g + KSM-66 Ashwagandha 90 cáps + Magnesium Bisglycinate Albion 60. Cuida tu piel, tu calma y tu descanso.",img:"images/p9003.jpg",icon:"💎",pvp:78.80,packDiscount:0.15,isPack:true,flavorLabel:"Elige el sabor del colágeno (Beauty Collagen)",flavors:["Lemon", "White Chocolate", "Ice Tea Peach", "Raspberry", "Vanilla"]},
+  {id:9004,cat:"Packs",name:"Pack Definición",shortDesc:"Termo R8 120 cáps. + CLA 1000mg 100 softgels + Multi AZ Sport 90 Tab. Para definir con energía y cuidar tu base diaria.",img:"images/p9004.jpg",icon:"🔥",pvp:65.55,packDiscount:0.15,isPack:true,flavors:["Sin sabor (cápsulas)"]},
+  {id:9005,cat:"Packs",name:"Pack Descanso & Recuperación",shortDesc:"GH Night Recovery 150 cáps. + Magnesium Bisglycinate Albion 60 + ZMA B6 60 cáps. Para descansar y recuperarte mejor entre entrenos.",img:"images/p9005.jpg",icon:"🌙",pvp:64.10,packDiscount:0.15,isPack:true,flavors:["Sin sabor (cápsulas)"]},
+  {id:9006,cat:"Packs",name:"Pack Rendimiento",shortDesc:"Pre-Work 360g + Creatine Micronized 650g (neutra) + Multi AZ Sport 90 Tab. Energía para entrenar, fuerza y base diaria.",img:"images/p9006.jpg",icon:"🚀",pvp:73.85,packDiscount:0.15,isPack:true,flavorLabel:"Elige el sabor del Pre-Work",flavors:["Cola", "Green Apple", "Lollipop", "Mojito"]},
   {id:9101,cat:"Asesoramiento",name:"Asesoría Online — Pierde hasta 10kg de grasa en 3 meses",shortDesc:"Plan de entrenamiento y nutrición 100% online y personalizado para perder grasa de forma sostenible en 3 meses.",img:"images/p9101.jpg",icon:"📱",pvp:0,isService:true,flavors:["Consultar precio"]},
   {id:9102,cat:"Asesoramiento",name:"Nutricionista — Mejora tu relación con la comida",shortDesc:"Acompañamiento con nutricionista para mejorar tus hábitos, tu relación con la comida y perder la grasa que sobra.",img:"images/p9102.jpg",icon:"🥗",pvp:0,isService:true,flavors:["Consultar precio"]},
   {id:9103,cat:"Asesoramiento",name:"Rutina Personalizada DBF",shortDesc:"Rutina de entrenamiento a medida, diseñada por un especialista DBF según tus objetivos y nivel.",img:"images/p9103.jpg",icon:"📋",pvp:0,isService:true,flavors:["Consultar precio"]},
   {id:9201,cat:"Ropa DBF",name:"Camiseta DBF (Próximamente)",shortDesc:"Camiseta técnica con el logo D'ARO BODY FIT. Muy pronto disponible en la tienda.",img:"images/p9201.jpg",icon:"👕",pvp:0,isApprox:true,flavors:["Consultar tallas"]},
   {id:9202,cat:"Ropa DBF",name:"Sudadera DBF (Próximamente)",shortDesc:"Sudadera de entrenamiento con el logo D'ARO BODY FIT. Muy pronto disponible en la tienda.",img:"images/p9202.jpg",icon:"🧥",pvp:0,isApprox:true,flavors:["Consultar tallas"]},
-  {id:2,cat:"Proteínas",name:"Whey 80 Professional 1kg",shortDesc:"La misma proteína whey premium en formato grande, para acompañarte todo el mes en tus entrenamientos.",img:"images/p2.jpg",pvp:49.95,icon:"🥛",flavors:["Chocolate intenso", "Black cookies", "Custard", "Rocher", "Fresa-nata", "Choco White Rings", "Chocolate Amazónico", "Crema Rica Cookies", "Petit Yogurt Strawberry & Banana", "Vanilla Milkshake", "Chokokrac KitKat", "Pink Bun", "Happy Cream", "Stracciatella", "Frapuccino", "Mango Piña", "Black cookies & white choco", "Cookies & Cream", "Peanut Cookies", "Choco Milk Bar", "Pistachio Ice Cream", "Chocolate Dubai"]},
-  {id:3,cat:"Proteínas",name:"Whey 80 Professional 2kg",shortDesc:"Nuestra whey estrella en formato XL: máximo rendimiento y sabor para varios meses de entrenamiento.",img:"images/p3.jpg",pvp:83.95,icon:"🥛",flavors:["Black cookies & white choco", "Black cookies", "Chocolate intenso", "Fresa-nata", "Custard", "Bombon Rocher", "Choco Milk Bar", "Choco White Rings", "Chocolate Amazónico", "Crema Rica Cookies", "Petit Yogurt Strawberry & Banana", "Vanilla Milkshake", "Chokokrac KitKat", "Pink Bun", "Cookies & Cream", "Chocolate Dubai"]},
-  {id:6,cat:"Proteínas",name:"Iso Professional 1kg",shortDesc:"Aislado de proteína premium con excelente perfil de aminoácidos, para resultados sin renunciar al sabor.",img:"images/p6.jpg",pvp:63.95,icon:"⚡",flavors:["Chocolate intenso", "Black cookies", "Custard", "Rocher", "Fresa-nata", "Choco White Rings", "Chocolate Amazónico", "Crema Rica Cookies", "Petit Yogurt Strawberry & Banana", "Vanilla Milkshake", "Chokokrac KitKat", "Pink Bun", "Happy Cream", "Salted Caramel", "Pistachio Ice Cream", "Stracciatella", "Peanut Cookies", "Black cookies & white choco", "Choco Milk Bar", "Cookies & Cream", "Lemon Sorbet", "Chocolate Dubai"]},
-  {id:7,cat:"Proteínas",name:"Iso Professional 2kg",shortDesc:"El formato grande de nuestra proteína aislada más pura, para deportistas que entrenan a diario.",img:"images/p7.jpg",pvp:109.95,icon:"⚡",flavors:["Black cookies & chocolate blanco", "Chocolate intenso", "Custard", "Black cookies", "Bombon Rocher", "Cookies & Cream", "Fresa-nata", "Choco Milk Bar", "Choco White Rings", "Chocolate Amazónico", "Crema Rica Cookies", "Petit Yogurt Strawberry & Banana", "Vanilla Milkshake", "Chokokrac KitKat", "Pink Bun", "Chocolate Dubai"]},
-  {id:9,cat:"Proteínas",name:"IsoZero Clear 900g",shortDesc:"Proteína aislada ultraligera y refrescante, con mínimas grasas o azúcares y perfecta digestión.",img:"images/p9.jpg",pvp:54.95,icon:"💧",flavors:["Blueberries", "Ice Tea Peach", "Raspberry", "Strawberry-Mojito"]},
-  {id:15,cat:"Proteínas",name:"Slim Woman Protein 1kg",shortDesc:"Proteína pensada para mujeres, enriquecida con vitaminas, minerales y CLA para tu entrenamiento diario.",img:"images/p15.jpg",pvp:42.95,icon:"👩",flavors:["Chocolate", "Fresa-nata"]},
+  {id:2,cat:"Proteínas",name:"Whey 80 Professional 1kg",shortDesc:"La misma proteína whey premium en formato grande, para acompañarte todo el mes en tus entrenamientos.",img:"images/p2.jpg",pvp:45.95,icon:"🥛",flavors:["Chocolate intenso", "Black cookies", "Custard", "Rocher", "Fresa-nata", "Choco White Rings", "Chocolate Amazónico", "Crema Rica Cookies", "Petit Yogurt Strawberry & Banana", "Vanilla Milkshake", "Chokokrac KitKat", "Pink Bun", "Happy Cream", "Stracciatella", "Frapuccino", "Mango Piña", "Black cookies & white choco", "Cookies & Cream", "Peanut Cookies", "Choco Milk Bar", "Pistachio Ice Cream", "Chocolate Dubai"]},
+  {id:3,cat:"Proteínas",name:"Whey 80 Professional 2kg",shortDesc:"Nuestra whey estrella en formato XL: máximo rendimiento y sabor para varios meses de entrenamiento.",img:"images/p3.jpg",pvp:79.95,icon:"🥛",flavors:["Black cookies & white choco", "Black cookies", "Chocolate intenso", "Fresa-nata", "Custard", "Bombon Rocher", "Choco Milk Bar", "Choco White Rings", "Chocolate Amazónico", "Crema Rica Cookies", "Petit Yogurt Strawberry & Banana", "Vanilla Milkshake", "Chokokrac KitKat", "Pink Bun", "Cookies & Cream", "Chocolate Dubai"]},
+  {id:6,cat:"Proteínas",name:"Iso Professional 1kg",shortDesc:"Aislado de proteína premium con excelente perfil de aminoácidos, para resultados sin renunciar al sabor.",img:"images/p6.jpg",pvp:69.95,icon:"⚡",flavors:["Chocolate intenso", "Black cookies", "Custard", "Rocher", "Fresa-nata", "Choco White Rings", "Chocolate Amazónico", "Crema Rica Cookies", "Petit Yogurt Strawberry & Banana", "Vanilla Milkshake", "Chokokrac KitKat", "Pink Bun", "Happy Cream", "Salted Caramel", "Pistachio Ice Cream", "Stracciatella", "Peanut Cookies", "Black cookies & white choco", "Choco Milk Bar", "Cookies & Cream", "Lemon Sorbet", "Chocolate Dubai"]},
+  {id:7,cat:"Proteínas",name:"Iso Professional 2kg",shortDesc:"El formato grande de nuestra proteína aislada más pura, para deportistas que entrenan a diario.",img:"images/p7.jpg",pvp:117.95,icon:"⚡",flavors:["Black cookies & chocolate blanco", "Chocolate intenso", "Custard", "Black cookies", "Bombon Rocher", "Cookies & Cream", "Fresa-nata", "Choco Milk Bar", "Choco White Rings", "Chocolate Amazónico", "Crema Rica Cookies", "Petit Yogurt Strawberry & Banana", "Vanilla Milkshake", "Chokokrac KitKat", "Pink Bun", "Chocolate Dubai"]},
+  {id:9,cat:"Proteínas",name:"IsoZero Clear 900g",shortDesc:"Proteína aislada ultraligera y refrescante, con mínimas grasas o azúcares y perfecta digestión.",img:"images/p9.jpg",pvp:58.95,icon:"💧",flavors:["Blueberries", "Ice Tea Peach", "Raspberry", "Strawberry-Mojito"]},
+  {id:15,cat:"Proteínas",name:"Slim Woman Protein 1kg",shortDesc:"Proteína pensada para mujeres, enriquecida con vitaminas, minerales y CLA para tu entrenamiento diario.",img:"images/p15.jpg",pvp:45.95,icon:"👩",flavors:["Chocolate", "Fresa-nata"]},
   {id:17,cat:"Proteínas",name:"Vegan Protein 1000g",shortDesc:"Proteína 100% vegetal de soja y guisante, sin azúcares añadidos, ideal para una alimentación vegana.",img:"images/p17.jpg",pvp:31.35,icon:"🌱",flavors:["Chocolate"]},
-  {id:21,cat:"Gainers",name:"Lean Mass Professional 3kg",shortDesc:"Ganador de peso completo con avena integral, proteína de suero y BCAA's para tus objetivos diarios.",img:"images/p21.jpg",pvp:50.95,icon:"📈",flavors:["Black cookies & chocolate blanco", "Chocolate intenso", "Crema Rica Cookies", "Petit Yogurt Strawberry & Banana"]},
-  {id:22,cat:"Gainers",name:"Protein Mass Professional 4kg",shortDesc:"Subidor de peso con creatina y glutamina Kyowa, para rendimiento y volumen muscular extra.",img:"images/p22.jpg",pvp:55.95,icon:"📈",flavors:["Black cookies", "Chocolate intenso", "Vainilla avellanas", "Crema Rica Cookies", "Petit Yogurt Strawberry & Banana", "Choco White Rings"]},
+  {id:21,cat:"Gainers",name:"Lean Mass Professional 3kg",shortDesc:"Ganador de peso completo con avena integral, proteína de suero y BCAA's para tus objetivos diarios.",img:"images/p21.jpg",pvp:55.95,icon:"📈",flavors:["Black cookies & chocolate blanco", "Chocolate intenso", "Crema Rica Cookies", "Petit Yogurt Strawberry & Banana"]},
+  {id:22,cat:"Gainers",name:"Protein Mass Professional 4kg",shortDesc:"Subidor de peso con creatina y glutamina Kyowa, para rendimiento y volumen muscular extra.",img:"images/p22.jpg",pvp:59.95,icon:"📈",flavors:["Black cookies", "Chocolate intenso", "Vainilla avellanas", "Crema Rica Cookies", "Petit Yogurt Strawberry & Banana", "Choco White Rings"]},
   {id:27,cat:"Aminoácidos",name:"Amino 10 EAA 500g",shortDesc:"Los 9 aminoácidos esenciales más BCAA's y vitamina B6, para reducir el cansancio y rendir más.",img:"images/p27.jpg",pvp:19.95,icon:"🔬",flavors:["Cranberry", "Lemon Lime", "Lollipop", "Orange", "Raspberry", "Watermelon Mojito"]},
   {id:28,cat:"Aminoácidos",name:"Gluta + BCAA 8:1:1 500g",shortDesc:"Glutamina Kyowa y BCAA's en proporción 8:1:1, perfectos para entrenamientos de fuerza y resistencia.",img:"images/p28.jpg",pvp:29.95,icon:"💊",flavors:["Blue Cola", "Green Apple", "Mojito", "Tutti Frutti", "Peach"]},
   {id:30,cat:"Aminoácidos",name:"Pure Glutamine 500g con sabor",shortDesc:"Glutamina pura de calidad Kyowa, el aminoácido imprescindible para recuperarte tras entrenar duro.",img:"images/p30.jpg",pvp:32.25,icon:"🔬",flavors:["Raspberry", "Banana & Pineapple", "Watermelon"]},
@@ -223,7 +268,7 @@ const PRODUCTS = [
   {id:71,cat:"Salud Hormonal",name:"ZMA B6 60 cáps.",shortDesc:"Combinación clásica de zinc, magnesio y vitamina B6 para tu descanso y energía diaria.",img:"images/p71.jpg",pvp:14.2,icon:"💊",flavors:["Sin sabor (cápsulas)"]},
   {id:77,cat:"Salud Hormonal",name:"GH Night Recovery 150 cáps.",shortDesc:"Fórmula nocturna con triptófano, melatonina y GABA para descansar y recuperar mejor.",img:"images/p77.jpg",pvp:30.95,icon:"🌙",flavors:["Sin sabor (cápsulas)"]},
   {id:78,cat:"Vitaminas",name:"Multi AZ Sport 90 Tablets",shortDesc:"Multivitamínico completo para deportistas con L-arginina y L-carnitina, apto para veganos.",img:"images/p78.jpg",pvp:16.95,icon:"🌈",flavors:["Sin sabor (comprimidos)"]},
-  {id:80,cat:"Vitaminas",name:"Super Omega 3 120 softgels",shortDesc:"Omega 3 concentrado con alto ratio EPA/DHA, certificado IFOS, para tu salud cardiovascular.",img:"images/p80.jpg",pvp:30.95,icon:"🐟",flavors:["Sin sabor (softgels)"]},
+  {id:80,cat:"Vitaminas",name:"Super Omega 3 120 softgels",shortDesc:"Omega 3 concentrado con alto ratio EPA/DHA, certificado IFOS, para tu salud cardiovascular.",img:"images/p80.jpg",pvp:33.95,icon:"🐟",flavors:["Sin sabor (softgels)"]},
   {id:83,cat:"Vitaminas",name:"Vitamin D3+K2 4000UI 90 Tab.",shortDesc:"Combinación sinérgica de D3 y K2 para cuidar tus huesos y sistema inmune.",img:"images/p83.jpg",pvp:12.95,icon:"☀️",flavors:["Sin sabor (comprimidos)"]},
   {id:84,cat:"Vitaminas",name:"Vita C 1000mg 90 cáps.",shortDesc:"Vitamina C pura y antioxidante, ideal para completar tu dieta diaria fácilmente.",img:"images/p84.jpg",pvp:14.45,icon:"🍊",flavors:["Sin sabor (cápsulas)"]},
   {id:86,cat:"Vitaminas",name:"Vitamin B Professional 60 comp.",shortDesc:"Complejo completo de vitaminas del grupo B en cápsulas fáciles de digerir.",img:"images/p86.jpg",pvp:10.65,icon:"💊",flavors:["Sin sabor (comprimidos)"]},
@@ -236,11 +281,11 @@ const PRODUCTS = [
   {id:99,cat:"Colágeno",name:"Beauty Collagen 300g",shortDesc:"Colágeno con activos para cuidar piel, cabello y uñas desde dentro, en deliciosos sabores.",img:"images/p99.jpg",pvp:33.9,icon:"💎",flavors:["Lemon", "White Chocolate", "Ice Tea Peach", "Raspberry", "Vanilla"]},
   {id:100,cat:"Colágeno",name:"Collagen Peptides Fortigel 320g",shortDesc:"Péptidos de colágeno Fortigel con vitamina C y ácido hialurónico, para piel y articulaciones.",img:"images/p100.jpg",pvp:29.95,icon:"🦴",flavors:["Limón"]},
   {id:107,cat:"Comida",name:"Peanut Cream 350g",shortDesc:"Crema de cacahuete 100% natural, sin azúcares añadidos, en distintos sabores irresistibles.",img:"images/p107.jpg",pvp:7.95,icon:"🥜",flavors:["Chocolate", "Cookies", "White Chocolate"]},
-  {id:110,cat:"Comida",name:"Protein Cream 250ml",shortDesc:"Deliciosa crema de avellanas con 23% de proteína, sin azúcares añadidos, tu capricho fitness.",img:"images/p110.jpg",pvp:9.95,icon:"🍫",flavors:["Cookies & Dream", "Happy Cream", "Choco Brownie"]},
+  {id:110,cat:"Comida",name:"Protein Cream 250ml",shortDesc:"Deliciosa crema de avellanas con 23% de proteína, sin azúcares añadidos, tu capricho fitness.",img:"images/p110.jpg",pvp:12.95,icon:"🍫",flavors:["Cookies & Dream", "Happy Cream", "Choco Brownie"]},
   {id:109,cat:"Comida",name:"Hazelnut Cream 350g",shortDesc:"Crema de avellanas rica en grasas saludables y proteína, en chocolate blanco y negro.",img:"images/p109.jpg",pvp:11.95,icon:"🌰",flavors:["White Chocolate", "Dark Chocolate"]},
   {id:112,cat:"Comida",name:"Copos de Avena 1kg",shortDesc:"Harina de avena 100% natural lista para mezclar con agua, leche o tus recetas.",img:"images/p112.jpg",pvp:6.85,icon:"🌾",flavors:["Rocher", "Black cookies", "Praliné", "White Chocolate"]},
   {id:118,cat:"Comida",name:"Aloe Vera Juice 1L",shortDesc:"Zumo de Aloe Vera puro, sin aditivos, ideal para tomar cada mañana con agua o zumo.",img:"images/p118.jpg",pvp:20.95,icon:"🌵",flavors:["Aloe Vera natural"]},
-  {id:119,cat:"Comida",name:"Protein Muffin 15 ud.",shortDesc:"Muffins esponjosos y bajos en azúcar con proteína de suero, tu merienda dulce y saludable.",img:"images/p119.jpg",pvp:23.85,icon:"🧁",flavors:["Chocolate + Choco Cream", "Chocolate con Caramel + White Choco"]},
+  {id:119,cat:"Comida",name:"Protein Muffin 15 ud.",shortDesc:"Muffins esponjosos y bajos en azúcar con proteína de suero, tu merienda dulce y saludable.",img:"images/p119.jpg",pvp:25.95,icon:"🧁",flavors:["Chocolate + Choco Cream", "Chocolate con Caramel + White Choco"]},
 ];
 
 const CATS_ORDER = ["Packs","Asesoramiento","Ropa DBF","Proteínas","Creatina","Colágeno","Vitaminas","Aminoácidos","Pre-entreno","Gainers","Quemadores","Salud Hormonal","Comida"];
@@ -267,7 +312,7 @@ function loadCart(){
   }catch(e){console.error('No se pudo restaurar el carrito:', e);}
 }
 
-function disc(p){const rate=(p.packDiscount!=null)?p.packDiscount:0.10;return +(p.pvp*(1-rate)).toFixed(2);}
+function disc(p){const rate=(p.packDiscount!=null)?p.packDiscount:0;return +(p.pvp*(1-rate)).toFixed(2);}
 function fmt(n){return n.toFixed(2).replace('.',',')+' €';}
 
 function renderCats(){
@@ -289,7 +334,7 @@ function render(){
     const media=p.img
       ?`<div class="card-img${coverMode?' cover':''}"><img src="${p.img}" alt="${p.name}" loading="lazy"></div>`
       :`<div class="card-emoji">${p.icon}</div>`;
-    const ribbon=p.isPack?`<div class="pack-ribbon">⭐ TOP -15%</div>`:'';
+    const ribbon=p.isPack?`<div class="pack-ribbon">PACK −${Math.round((p.packDiscount||0.15)*100)}%</div>`:'';
 
     if(p.isService||p.isApprox){
       const label=p.isApprox?'🔜 Próximamente':'💬 Precio a consultar';
@@ -306,11 +351,19 @@ function render(){
       </div>`;
     }
 
-    const dp=disc(p);
-    const sv=(p.pvp-dp).toFixed(2).replace('.',',');
     const fhint=p.flavors.length===1
       ?`<div class="flavor-hint">${p.flavors[0]}</div>`
       :`<div class="flavor-hint">🎨 ${p.flavors.length} sabores disponibles</div>`;
+    // Productos sueltos: precio de venta limpio, sin descuento a la vista.
+    // Packs: se enseña el precio sin descuento tachado y lo que se ahorra.
+    let priceHtml;
+    if(p.isPack){
+      const dp=disc(p), sv=(p.pvp-dp).toFixed(2).replace('.',',');
+      priceHtml=`<div class="price-row"><span class="price-main">${fmt(dp)}</span><span class="price-old">${fmt(p.pvp)}</span></div>
+        <div class="save-chip">AHORRAS ${sv} €</div>`;
+    }else{
+      priceHtml=`<div class="price-row"><span class="price-main">${fmt(p.pvp)}</span></div>`;
+    }
     return `<div class="card">
       ${ribbon}${media}
       <div class="card-body">
@@ -318,17 +371,19 @@ function render(){
         <div class="card-name">${p.name}</div>
         <div class="card-desc">${p.shortDesc}</div>
         ${fhint}
-        <div class="price-row">
-          <span class="price-old">${fmt(p.pvp)}</span>
-          <span class="price-new">${fmt(dp)}</span>
-          <span class="price-save">-${sv}€</span>
-        </div>
+        ${priceHtml}
         <button class="add-btn${tqty>0?' added':''}" onclick="openF(${p.id})">
-          ${tqty>0?`✓ En pedido (${tqty}) · Añadir más`:'🎨 Elegir sabor y añadir'}
+          ${tqty>0?`✓ En pedido (${tqty}) · Añadir más`:(p.flavors.length===1?'Añadir al pedido':'Elegir sabor y añadir')}
         </button>
       </div>
     </div>`;
   }).join('');
+}
+
+function goShop(cat){
+  setCat(cat);
+  const el=document.getElementById("cats");
+  if(el&&el.scrollIntoView)el.scrollIntoView({behavior:"smooth",block:"start"});
 }
 
 function contactWA(id){
@@ -343,9 +398,12 @@ function openF(id){
   const p=PRODUCTS.find(x=>x.id===id);
   modalProd=p; selFlavor=null;
   document.getElementById("mtitle").textContent=p.name;
-  document.getElementById("mprice").innerHTML=`${fmt(disc(p))} <small>${fmt(p.pvp)}</small>`;
+  document.getElementById("mprice").innerHTML=p.isPack?`${fmt(disc(p))} <small>${fmt(p.pvp)}</small>`:fmt(p.pvp);
+  const mi=document.getElementById("mimg");
+  if(p.img){mi.style.display="block";mi.className="mimg"+(p.isPack?" cover":"");mi.innerHTML=`<img src="${p.img}" alt="${p.name}">`;}
+  else{mi.style.display="none";mi.innerHTML="";}
   document.getElementById("mshortdesc").textContent=p.shortDesc||'';
-  document.getElementById("mlabel").textContent="🎨 "+(p.flavorLabel||"Elige tu sabor");
+  document.getElementById("mlabel").textContent=(p.flavorLabel||"Elige tu sabor");
   const auto=p.flavors.length===1;
   document.getElementById("flist").innerHTML=p.flavors.map((f,i)=>
     `<div class="fopt${auto?' sel':''}" id="fo${i}" data-idx="${i}" data-flavor="${f.replace(/"/g,'&quot;').replace(/'/g,'&#39;')}" onclick="selF(this)">
@@ -399,14 +457,14 @@ function renderCart(){
           <button class="qsmall" onclick="cqty(${i},1)">+</button>
         </div>
       </div>
-      <div class="ci-prices"><div class="ci-old">${fmt(old)}</div><div class="ci-tot">${fmt(tot)}</div></div>
+      <div class="ci-prices">${old>tot?`<div class="ci-old">${fmt(old)}</div>`:''}<div class="ci-tot">${fmt(tot)}</div></div>
       <button class="rbtn" onclick="rem(${i})">✕</button>
     </div>`;
   }).join('');
   const sav=orig-sub;
-  document.getElementById("totbox").innerHTML=`
+  document.getElementById("totbox").innerHTML=(sav>0.004?`
     <div class="trow"><span class="tlabel">Precio original</span><span class="tval">${fmt(orig)}</span></div>
-    <div class="trow"><span class="tlabel">Descuento</span><span class="tdisc">-${fmt(sav)}</span></div>
+    <div class="trow"><span class="tlabel">Descuento packs (15%)</span><span class="tdisc">-${fmt(sav)}</span></div>`:'')+`
     <div class="tfinal"><span class="tflabel">Total a pagar</span><span class="tfval">${fmt(sub)}</span></div>`;
 }
 
@@ -422,7 +480,7 @@ function toggleCart(){
 
 async function payAndNotify(){
   const name=document.getElementById("cname").value.trim();
-  if(!name){const i=document.getElementById("cname");i.style.borderColor="#c9a84c";i.placeholder="⚠️ Escribe tu nombre";i.focus();return;}
+  if(!name){const i=document.getElementById("cname");i.style.borderColor="#000";i.placeholder="⚠️ Escribe tu nombre";i.focus();return;}
   if(!cart.length){alert("El carrito está vacío");return;}
 
   const btn=document.getElementById("pay-btn");
@@ -466,7 +524,7 @@ async function payAndNotify(){
     localStorage.setItem('darobodyfit_pending_checkout_time', Date.now().toString());
 
     // 3) Abrimos WhatsApp con el resumen del pedido
-    const msg=`🛒 *PEDIDO D'ARO BODY FIT*\n\n👤 *Cliente:* ${name}\n📍 Santa Cristina d'Aro\n\n*Productos:*\n${lines.join('\n')}\n\n🏷️ Precio original: ${fmt(orig)}\n🎉 Descuento: -${sav}€\n💰 *TOTAL: ${fmt(sub)}*\n\n💳 _Pago con tarjeta iniciado — pendiente de confirmación_`;
+    const msg=`🛒 *PEDIDO D'ARO BODY FIT*\n\n👤 *Cliente:* ${name}\n📍 Santa Cristina d'Aro\n\n*Productos:*\n${lines.join('\n')}\n\n${(orig-sub)>0.004?`🏷️ Precio original: ${fmt(orig)}\n🎉 Descuento packs: -${sav}€\n`:''}💰 *TOTAL: ${fmt(sub)}*\n\n💳 _Pago con tarjeta iniciado — pendiente de confirmación_`;
     window.location.href=`https://wa.me/34634614531?text=${encodeURIComponent(msg)}`;
 
     // 4) Por si el navegador SÍ mantiene la página viva (Safari/Chrome normales),
@@ -480,7 +538,7 @@ async function payAndNotify(){
     errBox.textContent="⚠️ "+(err.message||"No se pudo iniciar el pago. Inténtalo de nuevo.");
     errBox.style.display="block";
     btn.disabled=false;
-    btn.innerHTML=`<svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M20 4H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/></svg> Confirmar pedido y pagar`;
+    btn.innerHTML=`<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/></svg> Confirmar pedido y pagar`;
   }
 }
 
@@ -489,7 +547,7 @@ function showResumeButton(url){
   if(!btn) return;
   btn.disabled=false;
   btn.onclick=null;
-  btn.innerHTML=`<svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M20 4H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/></svg> Ya envié el WhatsApp → Ir a pagar`;
+  btn.innerHTML=`<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/></svg> Ya envié el WhatsApp → Ir a pagar`;
   btn.addEventListener('click', function goPay(){
     localStorage.removeItem('darobodyfit_pending_checkout');
     localStorage.removeItem('darobodyfit_pending_checkout_time');
@@ -513,6 +571,23 @@ function checkPendingCheckout(){
 document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) checkPendingCheckout(); });
 window.addEventListener('pageshow', checkPendingCheckout);
 checkPendingCheckout();
+
+// Carrusel del banner
+(function(){
+  const tr=document.getElementById("hero-track"),dots=[...document.querySelectorAll("#dots .dot")];
+  if(!tr)return;
+  let i=0,paused=false,t;
+  const go=n=>{i=(n+dots.length)%dots.length;tr.scrollTo({left:i*tr.clientWidth,behavior:"smooth"});};
+  tr.addEventListener("scroll",()=>{
+    const n=Math.round(tr.scrollLeft/tr.clientWidth);
+    dots.forEach((d,k)=>d.classList.toggle("on",k===n));i=n;
+  },{passive:true});
+  const hold=()=>{paused=true;clearTimeout(t);t=setTimeout(()=>paused=false,9000);};
+  tr.addEventListener("touchstart",hold,{passive:true});
+  tr.addEventListener("mousedown",hold);
+  setInterval(()=>{if(!paused&&!document.hidden)go(i+1);},5000);
+})();
+
 
 loadCart();updateBadge();renderCats();render();
 </script>
