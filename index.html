@@ -170,8 +170,17 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,san
         </div>
         <div class="slide-img"><img src="images/p9004.jpg" alt="Pack Definición"></div>
       </div>
+      <div class="slide" onclick="goShop('Asesoramiento')">
+        <div class="slide-txt">
+          <div class="eyebrow">Asesoramiento online</div>
+          <h2>Pierde hasta<br>10 kg</h2>
+          <p>En 3 meses, con entrenamiento y nutrición 100% personalizados.</p>
+          <button class="slide-cta">Más información →</button>
+        </div>
+        <div class="slide-img"><img src="images/p9101.jpg" alt="Asesoramiento online"></div>
+      </div>
     </div>
-    <div class="dots" id="dots"><span class="dot on"></span><span class="dot"></span></div>
+    <div class="dots" id="dots"><span class="dot on"></span><span class="dot"></span><span class="dot"></span></div>
   </div>
   <div class="search-wrap">
     <div class="search-inner">
@@ -288,7 +297,7 @@ const PRODUCTS = [
   {id:119,cat:"Comida",name:"Protein Muffin 15 ud.",shortDesc:"Muffins esponjosos y bajos en azúcar con proteína de suero, tu merienda dulce y saludable.",img:"images/p119.jpg",pvp:25.95,icon:"🧁",flavors:["Chocolate + Choco Cream", "Chocolate con Caramel + White Choco"]},
 ];
 
-const CATS_ORDER = ["Packs","Asesoramiento","Ropa DBF","Proteínas","Creatina","Colágeno","Vitaminas","Aminoácidos","Pre-entreno","Gainers","Quemadores","Salud Hormonal","Comida"];
+const CATS_ORDER = ["Packs","Creatina","Proteínas","Colágeno","Vitaminas","Aminoácidos","Pre-entreno","Gainers","Quemadores","Salud Hormonal","Comida","Asesoramiento","Ropa DBF"];
 const CATS = ["Todos", ...CATS_ORDER.filter(c=>PRODUCTS.some(p=>p.cat===c))];
 let cart=[], activeCat="Todos", modalProd=null, selFlavor=null;
 
@@ -324,7 +333,8 @@ function setCat(c){activeCat=c;renderCats();render();}
 
 function render(){
   const q=document.getElementById("search").value.toLowerCase().trim();
-  const f=PRODUCTS.filter(p=>(activeCat==="Todos"||p.cat===activeCat)&&(!q||p.name.toLowerCase().includes(q)||(p.shortDesc||'').toLowerCase().includes(q)||p.cat.toLowerCase().includes(q)));
+  const ord=c=>{const k=CATS_ORDER.indexOf(c);return k<0?99:k;};
+  const f=PRODUCTS.filter(p=>(activeCat==="Todos"||p.cat===activeCat)&&(!q||p.name.toLowerCase().includes(q)||(p.shortDesc||'').toLowerCase().includes(q)||p.cat.toLowerCase().includes(q))).map((p,i)=>[p,i]).sort((a,b)=>ord(a[0].cat)-ord(b[0].cat)||a[1]-b[1]).map(x=>x[0]);
   const g=document.getElementById("grid");
   if(!f.length){g.innerHTML='<div class="empty-state">Sin resultados 🔍</div>';return;}
   g.innerHTML=f.map(p=>{
